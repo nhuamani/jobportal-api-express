@@ -4,6 +4,7 @@ import express from 'express'
 import dns from 'node:dns/promises'
 import path from 'path'
 import connectDB from './config/db.js'
+import authRoutes from './routes/authRoutes.js'
 
 dotenv.config({ path: './.env' })
 dns.setServers(['1.1.1.1', '1.0.0.1'])
@@ -34,7 +35,7 @@ connectDB()
 app.use(express.json())
 
 // Routes
-// app.use('/api/auth', authRoutes)
+app.use('/api/auth', authRoutes)
 
 // Serve uploaded files
 app.use(
