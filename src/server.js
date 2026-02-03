@@ -3,15 +3,21 @@ import dotenv from 'dotenv'
 import express from 'express'
 import dns from 'node:dns/promises'
 import path from 'path'
+import { fileURLToPath } from 'url'
 import connectDB from './config/db.js'
 import authRoutes from './routes/authRoutes.js'
 
 dotenv.config({ path: './.env' })
+
+// Mongo DB Atlas solution
 dns.setServers(['1.1.1.1', '1.0.0.1'])
 
 const app = express()
 
 const PORT = process.env.PORT || 5000
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 // Middlewares to handle CORS
 app.use(
@@ -40,7 +46,7 @@ app.use('/api/auth', authRoutes)
 // Serve uploaded files
 app.use(
   '/uploads',
-  express.static(path.join(process.cwd(), 'uploads'), { maxAge: 3600000 }),
+  express.static(path.join(__dirname, '../uploads'), { maxAge: 3600000 }),
 )
 
 // Start Server
