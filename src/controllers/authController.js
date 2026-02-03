@@ -54,12 +54,13 @@ const loginUser = async (req, res) => {
     }
 
     const user = await User.findOne({ email })
+    const isMatch = await user.matchPassword(password)
 
-    console.log('HASH:', user.password)
-
-    if (!user || !(await user.matchPassword(password))) {
+    if (!user || !isMatch) {
       return res.status(401).json({ message: 'Invalid email or password' })
     }
+
+    // console.log('HASH:', user.password)
 
     res.status(200).json({
       _id: user._id,
@@ -81,13 +82,13 @@ const loginUser = async (req, res) => {
 
 // Get user profile
 const getUserProfile = async (req, res) => {
+  // console.log(console.log('USER middleware:', req.user)) // req.user._id  req.user.id
+
   try {
-    const user = await User.findById(req.user.id).select('-password')
-    res.status(200).json(user)
+    res.status(200).json(req.user)
   } catch (error) {
     res.status(500).json({ message: error.message })
   }
 }
 
 export { getUserProfile, loginUser, registerUser }
-
