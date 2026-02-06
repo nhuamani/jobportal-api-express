@@ -11,7 +11,7 @@ const router = express.Router()
 
 router.post('/register', registerUser)
 router.post('/login', loginUser)
-router.get('/profile', authMiddleware, getUserProfile)
+router.get('/me', authMiddleware, getUserProfile)
 
 router.post('/upload-image', uploadMiddleware.single('image'), (req, res) => {
   if (!req.file) {
