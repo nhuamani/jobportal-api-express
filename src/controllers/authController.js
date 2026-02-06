@@ -92,3 +92,4 @@ const getUserProfile = async (req, res) => {
 }
 
 export { getUserProfile, loginUser, registerUser }
+
