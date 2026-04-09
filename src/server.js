@@ -6,6 +6,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import connectDB from './config/db.js'
 import authRoutes from './routes/authRoutes.js'
+import jobRoutes from './routes/jobRoutes.js'
 import userRoutes from './routes/userRoutes.js'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -44,6 +45,7 @@ app.use(express.json())
 // Routes
 app.use('/api/auth', authRoutes)
 app.use('/api/user', userRoutes)
+app.use('/api/jobs', jobRoutes)
 
 // Serve uploaded files
 app.use(
