@@ -5,6 +5,7 @@ import dns from 'node:dns/promises'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import connectDB from './config/db.js'
+import analyticsRoutes from './routes/analyticsRoutes.js'
 import applicationRoutes from './routes/applicationRoutes.js'
 import authRoutes from './routes/authRoutes.js'
 import jobRoutes from './routes/jobRoutes.js'
@@ -50,6 +51,7 @@ app.use('/api/user', userRoutes)
 app.use('/api/jobs', jobRoutes)
 app.use('/api/applications', applicationRoutes)
 app.use('/api/save-jobs', savedJobsRoutes)
+app.use('/api/analytics', analyticsRoutes)
 
 // Serve uploaded files
 app.use(
