@@ -8,6 +8,7 @@ import connectDB from './config/db.js'
 import applicationRoutes from './routes/applicationRoutes.js'
 import authRoutes from './routes/authRoutes.js'
 import jobRoutes from './routes/jobRoutes.js'
+import savedJobsRoutes from './routes/savedJobsRoutes.js'
 import userRoutes from './routes/userRoutes.js'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -48,6 +49,7 @@ app.use('/api/auth', authRoutes)
 app.use('/api/user', userRoutes)
 app.use('/api/jobs', jobRoutes)
 app.use('/api/applications', applicationRoutes)
+app.use('/api/save-jobs', savedJobsRoutes)
 
 // Serve uploaded files
 app.use(

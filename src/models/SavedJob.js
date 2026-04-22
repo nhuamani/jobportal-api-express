@@ -2,7 +2,7 @@ import mongoose from 'mongoose'
 
 const savedJobSchema = new mongoose.Schema(
   {
-    seeker: {
+    jobseeker: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       required: true,
@@ -15,5 +15,8 @@ const savedJobSchema = new mongoose.Schema(
   },
   { timestamps: true },
 )
+
+// 🔥 índice aquí
+savedJobSchema.index({ job: 1, jobseeker: 1 }, { unique: true })
 
 export default mongoose.model('SavedJob', savedJobSchema)
